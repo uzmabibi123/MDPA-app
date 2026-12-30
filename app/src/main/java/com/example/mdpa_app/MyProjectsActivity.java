@@ -377,7 +377,7 @@ public class MyProjectsActivity extends AppCompatActivity {
             pdf.heading("Use Cases (" + cases.size() + ")");
             for (Project u : cases) {
                 String c = u.getContent() == null ? "" : u.getContent().trim();
-                String actor = c.isEmpty() ? "User" : c.split(" ")[0].trim();
+                String actor = c.isEmpty() ? "User" : c.split("\n")[0].trim();
                         pdf.text("- " + u.getTitle() + "   (Actor: " + actor + ")");
             }
         }
@@ -388,7 +388,7 @@ public class MyProjectsActivity extends AppCompatActivity {
             pdf.heading("Class Diagram (" + classes.size() + " classes)");
             for (Project c : classes) {
                 String content = c.getContent() == null ? "" : c.getContent();
-                String[] lines = content.split(" ");
+                String[] lines = content.split("\n");
                         String fields = lines.length > 0 ? lines[0].trim() : "";
                 String methods = lines.length > 1 ? lines[1].trim() : "";
                 String parent = lines.length > 2 && lines[2].trim().toLowerCase()
